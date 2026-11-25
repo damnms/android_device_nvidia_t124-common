@@ -8,7 +8,8 @@ $(PROTOBUF_SYMLINK):
 ALL_DEFAULT_INSTALLED_MODULES += $(PROTOBUF_SYMLINK)
 
 include $(CLEAR_VARS)
-LOCAL_SRC_FILES := camera.cpp
+LOCAL_SRC_FILES := camera.cpp camera_power.cpp
+LOCAL_SHARED_LIBRARIES := libbinder libutils liblog
 LOCAL_MULTILIB := 32
 LOCAL_MODULE := libcamera_shim
 LOCAL_MODULE_TAGS := optional
