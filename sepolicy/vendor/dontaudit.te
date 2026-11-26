@@ -21,3 +21,19 @@ dontaudit system_app { proc_pagetypeinfo sysfs_zram }:file r_file_perms;
 
 # ueventd looks at /proc/device-tree/compatible (procfs on 3.10) and goes on
 dontaudit ueventd proc:file r_file_perms;
+
+# Tethering offload opens its BPF maps; 3.10 cannot label bpffs per file, so
+# they stay fs_bpf. The hotspot then forwards in software.
+dontaudit network_stack fs_bpf:file { read write };
+
+# The nvidia GL driver maps its shader cache (.glXXXX in the app cache dir)
+# executable; without it the cache is not used
+dontaudit platform_app app_data_file:file execute;
+dontaudit system_app system_app_data_file:file execute;
+
+# The audio HAL looks up ro.auto.device (unset, not an automotive build)
+dontaudit hal_audio_default default_prop:file read;
+
+# system_server reads ro.bootimage.* for the build info; the values come
+# from other properties as well
+dontaudit system_server build_bootimage_prop:file read;
