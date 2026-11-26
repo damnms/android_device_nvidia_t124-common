@@ -41,7 +41,10 @@
 
 # The tablet uses the AOSP composer service in front of the nvidia HWC1;
 # run it in the nvidia composer domain that has the rules it needs.
-/(vendor|system/vendor)/bin/hw/android\.hardware\.graphics\.composer@2\.1-service	u:object_r:hal_graphics_composer_tegra_exec:s0
+# Spelled out per path: the longer fixed prefix sorts these after the
+# generic composer@[0-9].[0-9]-service entry of system/sepolicy.
+/vendor/bin/hw/android\.hardware\.graphics\.composer@2\.1-service		u:object_r:hal_graphics_composer_tegra_exec:s0
+/system/vendor/bin/hw/android\.hardware\.graphics\.composer@2\.1-service	u:object_r:hal_graphics_composer_tegra_exec:s0
 
 # Devices
 /dev/tegra_avpchannel		u:object_r:nvavp_device:s0
@@ -53,7 +56,9 @@
 
 # Sensors HAL as a binderized service (was passthrough in system_server, which
 # may not open /dev/iio:device* on Android 11)
-/(vendor|system/vendor)/bin/hw/android\.hardware\.sensors@1\.0-service	u:object_r:hal_sensors_tegra_exec:s0
+# Spelled out per path to sort after the generic sensors@[0-9].[0-9]-service.
+/vendor/bin/hw/android\.hardware\.sensors@1\.0-service		u:object_r:hal_sensors_tegra_exec:s0
+/system/vendor/bin/hw/android\.hardware\.sensors@1\.0-service	u:object_r:hal_sensors_tegra_exec:s0
 
 # sysfs: the shared nvidia file_contexts label all of /sys/devices/platform as
 # sysfs_device_platform (and restorecon applies that over genfscon), and their
