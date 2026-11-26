@@ -28,3 +28,6 @@ dontaudit cameraserver power_service:service_manager find;
 # The HAL encodes JPEG on the AVP (camera.tegra JpegWorkThread); without
 # it every photo is an empty EXIF-only file.
 allow cameraserver nvavp_device:chr_file rw_file_perms;
+
+# The LineageOS camera framework looks up persist.vendor.camera.privapp.list
+get_prop(cameraserver, vendor_persist_camera_prop)
