@@ -86,3 +86,13 @@
 # recovery and aborts the reboot if that fails; label the partition like
 # the t210 policy does.
 /dev/block/platform/sdhci-tegra\.3/by-name/MSC		u:object_r:misc_block_device:s0
+
+# Partitions. Android 13 policy grants fsck, vold, uncrypt and the
+# recovery access by these types only; with the generic block_device
+# label e2fsck may not open /data at boot.
+/dev/block/platform/sdhci-tegra\.3/by-name/APP		u:object_r:system_block_device:s0
+/dev/block/platform/sdhci-tegra\.3/by-name/CAC		u:object_r:cache_block_device:s0
+/dev/block/platform/sdhci-tegra\.3/by-name/LNX		u:object_r:boot_block_device:s0
+/dev/block/platform/sdhci-tegra\.3/by-name/MDA		u:object_r:metadata_block_device:s0
+/dev/block/platform/sdhci-tegra\.3/by-name/SOS		u:object_r:recovery_block_device:s0
+/dev/block/platform/sdhci-tegra\.3/by-name/UDA		u:object_r:userdata_block_device:s0
