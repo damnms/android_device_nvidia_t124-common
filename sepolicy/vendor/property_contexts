@@ -19,3 +19,6 @@ nvrm.memmgr.			u:object_r:hwc_prop:s0
 ro.vendor.camera.		u:object_r:vendor_camera_prop:s0
 # Read by the audio policy in audioserver
 ro.vendor.qti.va_aosp.support	u:object_r:audio_config_prop:s0
+# Application profile switches libglcore (GL driver) looks up in every GL
+# process: tegra.OGL_<id>, tegra.GL_<id>, tegra.Vpipe
+tegra.				u:object_r:tegra_graphics_prop:s0
