@@ -24,3 +24,7 @@ allow_use_phs(cameraserver)
 # The NVIDIA camera HAL looks up the power service on every camera open and
 # carries on without it.
 dontaudit cameraserver power_service:service_manager find;
+
+# The HAL encodes JPEG on the AVP (camera.tegra JpegWorkThread); without
+# it every photo is an empty EXIF-only file.
+allow cameraserver nvavp_device:chr_file rw_file_perms;
