@@ -1,2 +1,7 @@
 allow hal_graphics_composer_tegra nvhwc_vndservice:service_manager { add find };
 hal_client_domain(hal_graphics_composer_tegra, hal_configstore)
+
+# The nvidia HWC looks up persist.sys.display.resolution and
+# persist.sys.sf.realtime over and over. Vendor code may not read
+# system_prop on Android 13; neither is set, the defaults apply.
+dontaudit hal_graphics_composer_tegra system_prop:file r_file_perms;

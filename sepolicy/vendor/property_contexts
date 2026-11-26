@@ -9,3 +9,13 @@ persist.tegra.			u:object_r:hwc_prop:s0
 persist.sys.NV_DISP		u:object_r:hwc_prop:s0
 # Read by the camera passthrough wrapper in cameraserver
 ro.vendor.camera.wait_acquire_fences	u:object_r:vendor_camera_prop:s0
+# Debug switches the nvidia composer keeps looking up
+nvidia.hwc.			u:object_r:hwc_prop:s0
+ro.sf.override_lcd_density	u:object_r:hwc_prop:s0
+# Debug switches of libnvblit (every composition) and libnvrm
+nvblit.				u:object_r:hwc_prop:s0
+nvrm.memmgr.			u:object_r:hwc_prop:s0
+# Read by the AOSP camera passthrough wrapper and device@3 impl in cameraserver
+ro.vendor.camera.		u:object_r:vendor_camera_prop:s0
+# Read by the audio policy in audioserver
+ro.vendor.qti.va_aosp.support	u:object_r:audio_config_prop:s0
