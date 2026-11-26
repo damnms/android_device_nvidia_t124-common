@@ -18,3 +18,6 @@ dontaudit { system_server platform_app } exported_camera_prop:file read;
 
 # Settings (storage/memory pages) probe zram and pagetypeinfo; harmless
 dontaudit system_app { proc_pagetypeinfo sysfs_zram }:file r_file_perms;
+
+# ueventd looks at /proc/device-tree/compatible (procfs on 3.10) and goes on
+dontaudit ueventd proc:file r_file_perms;
