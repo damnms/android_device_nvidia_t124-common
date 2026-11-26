@@ -76,3 +76,8 @@
 
 # Wi-Fi regulatory region switch (init.wifi_region.rc)
 /sys/module/bcmdhd/parameters/nvram_path	u:object_r:sysfs_wlan_fwpath:s0
+
+# Android 13 init writes "boot-recovery" to misc before a reboot into the
+# recovery and aborts the reboot if that fails; label the partition like
+# the t210 policy does.
+/dev/block/platform/sdhci-tegra\.3/by-name/MSC		u:object_r:misc_block_device:s0
