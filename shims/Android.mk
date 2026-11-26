@@ -33,10 +33,10 @@ LOCAL_VENDOR_MODULE    := true
 include $(BUILD_SHARED_LIBRARY)
 
 include $(CLEAR_VARS)
-LOCAL_SRC_FILES        := gps_ssl.cpp
+LOCAL_SRC_FILES        := gps_ssl.cpp gps_sensor.cpp
 LOCAL_MULTILIB         := 32
 LOCAL_MODULE           := libgps_shim
-LOCAL_SHARED_LIBRARIES := libssl
+LOCAL_SHARED_LIBRARIES := libssl libsensor libutils
 LOCAL_VENDOR_MODULE    := true
 include $(BUILD_SHARED_LIBRARY)
 
