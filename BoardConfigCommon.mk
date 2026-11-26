@@ -19,7 +19,11 @@ TARGET_CPU_ABI := armeabi-v7a
 TARGET_CPU_ABI2 := armeabi
 TARGET_ARCH := arm
 TARGET_ARCH_VARIANT := armv7-a-neon
-TARGET_CPU_VARIANT := cortex-a15
+# Clang 14 miscompiles code built with -mcpu=cortex-a15 (the brotli
+# decoder fails on every stream), so tune for cortex-a7, which has the
+# same ISA. bionic and ART still select their cortex-a15 paths at runtime.
+TARGET_CPU_VARIANT := cortex-a7
+TARGET_CPU_VARIANT_RUNTIME := cortex-a15
 
 # Board
 TARGET_BOARD_PLATFORM := tegra
